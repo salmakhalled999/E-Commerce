@@ -15,6 +15,7 @@ import { CheckoutComponent } from './features/checkout/checkout.component';
 import { AllordersComponent } from './features/allorders/allorders.component';
 import { authGuard } from './core/guards/auth/auth-guard';
 
+
 export const routes: Routes = [
     {path:"" , redirectTo:'home' , pathMatch:"full"},
 

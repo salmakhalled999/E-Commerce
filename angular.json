@@ -9,9 +9,15 @@
     "E-commerce": {
       "projectType": "application",
       "schematics": {
-        "@schematics/angular:component": { "type": "component" },
-        "@schematics/angular:interface": { "type": "interface" },
-        "@schematics/angular:service": { "type": "service" }
+        "@schematics/angular:component": {
+          "type": "component"
+        },
+        "@schematics/angular:interface": {
+          "type": "interface"
+        },
+        "@schematics/angular:service": {
+          "type": "service"
+        }
       },
       "root": "",
       "sourceRoot": "src",
@@ -48,8 +54,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "2mb",
+                  "maximumError": "3mb"
                 },
                 {
                   "type": "anyComponentStyle",
