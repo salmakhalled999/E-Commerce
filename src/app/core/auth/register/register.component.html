@@ -1,0 +1,292 @@
+<section class="pt-27.5">
+<div class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-7xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 p-4">
+
+        <!-- LEFT SIDE -->
+        <div class="hidden lg:flex flex-col items-center justify-center p-10">
+            <div class="w-full rounded-md shadow-lg overflow-hidden mb-4">
+                <img src="/FreshCart/imgi_2_2e5810ff3e-e750761ebcd4ae5907db.png" class="w-full h-96" alt="Shopping Cart">
+            </div>
+
+            <h2 class="text-3xl font-bold text-gray-800 text-center">
+                FreshCart - Your One-Stop Shop for Fresh Products
+            </h2>
+
+            <p class="text-gray-500 text-center mt-4 max-w-md">
+                Join thousands of happy customers who trust FreshCart for their daily grocery needs
+            </p>
+
+            <div class="flex gap-8 mt-6 text-sm text-gray-600">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-green-600"></i>
+                    <span>Free Delivery</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-green-600"></i>
+                    <span>Secure Payment</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-headset text-green-600"></i>
+                    <span>24/7 Support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="p-10 bg-white rounded-2xl shadow-md">
+
+            <!-- Logo -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold">
+                    <span class="text-green-600">Fresh</span>Cart
+                </h1>
+                <h2 class="text-xl font-semibold mt-2 text-gray-800">Create Account</h2>
+                <p class="text-gray-500 text-sm mt-1">
+                    Register to start your fresh shopping experience
+                </p>
+            </div>
+
+            <!-- Form -->
+            <form [formGroup]="registerForm" (ngSubmit)="register()" class="space-y-5">
+
+                <!-- Name -->
+                <div>
+                    @let name = registerForm.get('name') ;
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Full Name
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3 top-3.5 text-gray-400"></i>
+                        <input formControlName="name" type="text" placeholder="Enter your full name"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+                    </div>
+
+                    @if (name?.errors && name?.touched) {
+                    <div class="flex p-4 mt-2 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <span class="font-medium">Ensure that these requirements are met:</span>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (name?.getError('required')) {
+                                <li>Name is required</li>
+                                }
+                                @if (name?.getError('minlength')) {
+                                <li>At least 3 characters</li>
+                                }
+                                @if (name?.getError('maxlength')) {
+                                <li>Up to 20 characters only</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- Email -->
+                <div>
+                    @let email = registerForm.get('email') ;
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-3 top-3.5 text-gray-400"></i>
+                        <input formControlName="email" type="email" placeholder="Enter your email"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+                    </div>
+
+                    @if (email?.errors && email?.touched) {
+                    <div class="flex p-4 mt-2 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <span class="font-medium">Ensure that these requirements are met:</span>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+
+                                @if (email?.getError('required')) {
+                                <li>Email is required</li>
+                                }
+                                @if (email?.getError('email')) {
+                                <li>must be a valid email (ex: test@gmail.com)</li>
+                                }
+
+
+
+                            </ul>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    @let phone = registerForm.get('phone') ;
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Phone Number
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-phone absolute left-3 top-3.5 text-gray-400"></i>
+                        <input formControlName="phone" type="tel" placeholder="Enter your phone number"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+                    </div>
+
+
+                    @if (phone?.errors && phone?.touched) {
+                    <div class="flex p-4 mt-2 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <span class="font-medium">Ensure that these requirements are met:</span>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (phone?.getError('required')) {
+                                <li>phone is required</li>
+                                }
+                                @if (phone?.getError('pattern')) {
+                                <li>must be egyptian phone number</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- Password -->
+                <div>
+                    @let password = registerForm.get('password') ;
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3 top-3.5 text-gray-400"></i>
+                        <input formControlName="password" [type]="isHedden()? 'password':'text' " placeholder="Enter your password"
+                            class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+                             @if (isHedden() == true) {
+                            <i (click)="isHedden.set(!isHedden())"
+                                class="fa-solid fa-eye absolute right-3 top-3.5 text-gray-400 cursor-pointer"></i>
+                            }
+                            @if (isHedden() == false) {
+                            <i (click)="isHedden.set(!isHedden())"
+                                class="fa-solid fa-eye-slash absolute right-3 top-3.5 text-gray-400 cursor-pointer"></i>
+                            }
+                    </div>
+
+                    @if (password?.errors && password?.touched) {
+                    <div class="flex p-4 mt-2 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <span class="font-medium">Ensure that these requirements are met:</span>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+
+                                @if (password?.getError('required')) {
+                                <li>Password is required</li>
+                                }
+                                @if (password?.getError('pattern')) {
+                                <li>At least 1 uppercase letter</li>
+                                <li>At least 1 lowercase letter</li>
+                                <li>At least 1 number</li>
+                                <li>At least 1 special character</li>
+                                <li>Minimum 8 characters</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    @let rePassword = registerForm.get('rePassword') ;
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Confirm Password
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3 top-3.5 text-gray-400"></i>
+                        <input formControlName="rePassword" [type]="isHeddenConfirmPass()? 'password':'text' " placeholder="Re-enter your password"
+                            class="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none">
+                             @if (isHeddenConfirmPass() == true) {
+                            <i (click)="isHeddenConfirmPass.set(!isHeddenConfirmPass())"
+                                class="fa-solid fa-eye absolute right-3 top-3.5 text-gray-400 cursor-pointer"></i>
+                            }
+                            @if (isHeddenConfirmPass()== false) {
+                            <i (click)="isHeddenConfirmPass.set(!isHeddenConfirmPass())"
+                                class="fa-solid fa-eye-slash absolute right-3 top-3.5 text-gray-400 cursor-pointer"></i>
+                            }
+                    </div>
+
+                    @if ( rePassword?.touched && (rePassword?.errors || registerForm.getError('mismatch')) ) {
+                    <div class="flex p-4 mt-2 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <span class="font-medium">Ensure that these requirements are met:</span>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (rePassword?.getError('required')) {
+                                <li>Re-Password is required</li>
+                                }
+                                @if (registerForm.getError('mismatch') ) {
+                                <li>Re-Password and password must match</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                @if (errorMsg()) {
+                <div class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                    {{errorMsg()}}
+                </div>
+                }
+
+                @if (successMsg()) {
+                <div class="p-4 mb-4 text-sm text-fg-success-strong rounded-base bg-success-soft" role="alert">
+                    {{successMsg()}}
+                </div>
+                }
+
+                <!-- Submit -->
+                <button type="submit" [disabled]="registerForm.invalid"
+                    class="w-full cursor-pointer disabled:cursor-not-allowed disabled:bg-green-100 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition">
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="text-center mt-6 text-sm text-gray-600">
+                Already have an account?
+                <a routerLink="/login" class="text-green-600 font-medium hover:underline">
+                    Sign In
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+</section>

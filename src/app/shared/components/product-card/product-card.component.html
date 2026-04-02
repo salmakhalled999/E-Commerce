@@ -1,0 +1,71 @@
+<div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+    <!-- top section -->
+    <div class="relative ">
+        <img class="w-full object-contain h-60 bg-white" [src]="data().imageCover" alt="photo">
+        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+            <!-- wishlist -->
+            <button (click)="addProductToWishList(data()._id)"
+                class="bg-white cursor-pointer w-8 h-8 rounded-full flex items-center justify-center text-gray-600 hover:text-green-600 transition shadow-sm">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <!-- compare -->
+            <button
+                class="bg-white cursor-pointer w-8 h-8 rounded-full flex items-center justify-center text-gray-600 hover:text-green-600 transition shadow-sm">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <!-- view -->
+            <a [routerLink]="['/product-details', data()._id]"
+                class="bg-white cursor-pointer w-8 h-8 rounded-full flex items-center justify-center text-gray-600 hover:text-green-600 transition shadow-sm">
+                <i class="fa-regular fa-eye"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- down section -->
+    <div class="p-4">
+        <!-- category name -->
+        <div class="text-xs text-gray-500 mb-1"> {{data().category.name}} </div>
+
+        <!-- title -->
+        <h3 class="font-medium mb-1 cursor-pointer ">
+            <a class="line-clamp-2"> {{data().title}} </a>
+        </h3>
+
+        <!-- rating -->
+        <div class="flex items-center mb-2">
+            <div class="flex text-yellow-400 mr-2">
+                @for (star of stars; track star) {
+
+                @if (getStarType(star) === 'full') {
+                    <i class="fas fa-star"></i>
+                }
+
+                @if (getStarType(star) === 'half') {
+                    <i class="fas fa-star-half-alt"></i>
+                }
+
+                @if (getStarType(star) === 'empty') {
+                    <i class="far fa-star"></i>
+                }
+}
+            </div>
+            <span class="text-xs text-gray-500"> {{data().ratingsAverage}} ({{data().ratingsQuantity}}) </span>
+        </div>
+
+
+        <div class="flex items-center justify-between">
+            <!-- price -->
+            <div>
+                <span class="text-lg font-bold text-gray-800"> {{data().price | currency : "EGP"}} </span>
+            </div>
+
+            <!-- add to cart button -->
+            <button (click)="addProductToCart(data()._id)" class="h-10 w-10 rounded-full flex items-center justify-center cursor-pointer transition bg-green-600 text-white hover:bg-green-700 disabled:opacity-70">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+
+
+
+    </div>
+</div>

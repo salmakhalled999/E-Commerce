@@ -1,0 +1,4 @@
+  .my-pagination ::ng-deep .ngx-pagination .current {
+    background: #7f22fe;
+    border-radius: 25px;
+  }
